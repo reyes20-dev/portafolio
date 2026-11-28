@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#141416" />
+    <meta name="description" content="Portafolio de David Reyes: Junior Java Developer y estudiante de Ingeniería de Software en Colombia." />
+    <meta property="og:title" content="David Reyes · Java Developer" />
+    <meta property="og:description" content="Backend en Java, SOAP y Oracle. Estudiante de Ingeniería de Software." />
+    <title>David Reyes · Java Developer</title>
+
+    <!-- Marca que hay JS antes de pintar: así las animaciones de entrada no parpadean -->
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet" />
+    <link href="/src/style.css" rel="stylesheet" />
+  </head>
+
+  <body class="min-h-svh overflow-x-clip bg-ink font-sans text-zinc-100 antialiased selection:bg-teal-400/30">
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-zinc-900"
+      >Saltar al contenido</a
+    >
+
+    <!-- ===================== Aurora boreal (fondo decorativo) ===================== -->
+    <div class="aurora" aria-hidden="true">
+      <span class="aurora__band aurora__band--teal"></span>
+      <span class="aurora__band aurora__band--cyan"></span>
+      <span class="aurora__band aurora__band--violet"></span>
+      <span class="aurora__veil"></span>
+    </div>
+
+    <!-- ===================== Isla de navegación ===================== -->
+    <header class="fixed inset-x-0 top-3 z-50 flex justify-center px-3 sm:top-4">
+      <nav
+        id="isla"
+        data-open="false"
+        aria-label="Principal"
+        class="glass group w-full max-w-md rounded-[1.75rem] p-1.5 transition-colors duration-500 data-[open=true]:bg-zinc-900/85 lg:w-auto lg:max-w-none lg:rounded-full"
+      >
+        <div class="flex items-center gap-2">
+          <a href="#inicio" class="flex shrink-0 items-center gap-2.5 rounded-full py-0.5 pr-3 pl-0.5">
+            <span class="grid size-8 place-items-center rounded-full bg-linear-to-br from-teal-300 to-cyan-600 text-xs font-bold text-zinc-950">DR</span>
+            <span class="text-sm font-semibold tracking-tight">David Reyes</span>
+          </a>
+
+          <!-- Escritorio: control segmentado con píldora deslizante -->
+          <div data-segmented="nav" class="relative hidden lg:block">
+            <span
+              data-thumb
+              aria-hidden="true"
+              class="absolute inset-y-0 left-0 w-0 rounded-full bg-white/[0.12] opacity-0 ring-1 ring-white/10 transition-[transform,width,opacity] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]"
+            ></span>
+            <ul class="relative flex items-center">
+              <li><a href="#inicio" data-nav-link class="block rounded-full px-4 py-2 text-sm font-medium text-zinc-400 transition-colors hover:text-white aria-[current=true]:text-white">Inicio</a></li>
+              <li><a href="#sobre-mi" data-nav-link class="block rounded-full px-4 py-2 text-sm font-medium text-zinc-400 transition-colors hover:text-white aria-[current=true]:text-white">Sobre mí</a></li>
+              <li><a href="#experiencia" data-nav-link class="block rounded-full px-4 py-2 text-sm font-medium text-zinc-400 transition-colors hover:text-white aria-[current=true]:text-white">Experiencia</a></li>
+              <li><a href="#proyectos" data-nav-link class="block rounded-full px-4 py-2 text-sm font-medium text-zinc-400 transition-colors hover:text-white aria-[current=true]:text-white">Proyectos</a></li>
+              <li><a href="#stack" data-nav-link class="block rounded-full px-4 py-2 text-sm font-medium text-zinc-400 transition-colors hover:text-white aria-[current=true]:text-white">Stack</a></li>
+              <li><a href="#contacto" data-nav-link class="block rounded-full px-4 py-2 text-sm font-medium text-zinc-400 transition-colors hover:text-white aria-[current=true]:text-white">Contacto</a></li>
+            </ul>
+          </div>
+
+          <!-- Móvil: sección actual + botón que expande la isla -->
+          <span data-nav-current class="ml-auto truncate pr-1 text-sm text-zinc-400 lg:hidden">Inicio</span>
+          <button
+            type="button"
+            data-island-toggle
+            aria-expanded="false"
+            aria-controls="isla-menu"
+            aria-label="Abrir menú"
+            class="grid size-9 shrink-0 place-items-center rounded-full bg-white/10 transition active:scale-90 lg:hidden"
+          >
+            <svg class="size-5 group-data-[open=true]:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 9h14M5 15h14" /></svg>
+            <svg class="hidden size-5 group-data-[open=true]:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" /></svg>
+          </button>
+        </div>
+
+        <div
+          id="isla-menu"
+          inert
+          class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-data-[open=true]:grid-rows-[1fr] lg:hidden"
+        >
+          <ul class="min-h-0 overflow-hidden">
+            <li class="pt-2"><a href="#inicio" data-nav-link class="flex items-center justify-between rounded-2xl px-4 py-3 font-medium text-zinc-300 aria-[current=true]:bg-white/10 aria-[current=true]:text-white">Inicio<svg class="size-4 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></a></li>
+            <li><a href="#sobre-mi" data-nav-link class="flex items-center justify-between rounded-2xl px-4 py-3 font-medium text-zinc-300 aria-[current=true]:bg-white/10 aria-[current=true]:text-white">Sobre mí<svg class="size-4 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></a></li>
+            <li><a href="#experiencia" data-nav-link class="flex items-center justify-between rounded-2xl px-4 py-3 font-medium text-zinc-300 aria-[current=true]:bg-white/10 aria-[current=true]:text-white">Experiencia<svg class="size-4 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></a></li>
+            <li><a href="#proyectos" data-nav-link class="flex items-center justify-between rounded-2xl px-4 py-3 font-medium text-zinc-300 aria-[current=true]:bg-white/10 aria-[current=true]:text-white">Proyectos<svg class="size-4 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></a></li>
+            <li><a href="#stack" data-nav-link class="flex items-center justify-between rounded-2xl px-4 py-3 font-medium text-zinc-300 aria-[current=true]:bg-white/10 aria-[current=true]:text-white">Stack<svg class="size-4 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></a></li>
+            <li class="pb-1"><a href="#contacto" data-nav-link class="flex items-center justify-between rounded-2xl px-4 py-3 font-medium text-zinc-300 aria-[current=true]:bg-white/10 aria-[current=true]:text-white">Contacto<svg class="size-4 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main id="contenido">
+      <!-- ===================== INICIO ===================== -->
+      <section
+        id="inicio"
+        data-section="Inicio"
+        class="mx-auto grid min-h-svh max-w-6xl scroll-mt-24 items-center gap-14 px-5 pt-28 pb-16 sm:px-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12 lg:pt-24"
+      >
+        <div data-reveal>
+          <div class="glass inline-flex items-center gap-3 rounded-2xl py-2 pr-4 pl-2">
+            <span class="relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-xl bg-zinc-800 text-xs font-bold text-teal-200">
+              DR
+              <img src="foto.jpg" alt="" data-fallback class="absolute inset-0 size-full object-cover grayscale" />
+            </span>
+            <p class="text-sm text-zinc-200">“Primero el breakpoint, después el código.”</p>
+          </div>
+
+          <h1 class="mt-7 text-[2.75rem] leading-[1.04] font-bold tracking-tight sm:text-6xl lg:text-[4.25rem]">
+            <span class="block text-zinc-500">Hola, soy</span>
+            <span class="block bg-linear-to-r from-white via-zinc-100 to-teal-200 bg-clip-text pb-1 text-transparent">David Reyes</span>
+          </h1>
+
+          <p class="mt-4 h-8 overflow-hidden text-lg font-medium text-teal-200/90 sm:text-xl">
+            <span class="sr-only">Junior Java Developer, backend con SOAP y Oracle, estudiante de Ingeniería de Software.</span>
+            <span
+              aria-hidden="true"
+              data-rotator
+              data-words='["Junior Java Developer", "Backend con SOAP y Oracle", "Estudiante de Ingeniería de Software"]'
+              class="inline-block transition duration-300"
+              >Junior Java Developer</span
+            >
+          </p>
+
+          <p class="mt-5 max-w-xl leading-relaxed text-pretty text-zinc-400">
+            Desarrollo en Java en <span class="font-medium text-zinc-200">Inetum</span>, sobre plataformas de gestión de expedientes para clientes
+            institucionales en España: reglas de negocio, servicios SOAP, schedulers y Oracle. Estudio Ingeniería de Software y cuido que mi código se
+            entienda: documentado, probado y fácil de depurar.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#proyectos" class="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200 active:scale-95">
+              Ver proyectos
+            </a>
+            <a href="cv.pdf" download class="glass inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/15 active:scale-95">
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+              Descargar CV
+            </a>
+          </div>
+
+          <ul class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-zinc-400">
+            <li>📍 Colombia</li>
+            <li>💼 Inetum</li>
+            <li>🕒 <span data-clock class="font-medium text-zinc-200 tabular-nums">--:--</span> hora local</li>
+          </ul>
+        </div>
+
+        <!-- iPhone con pantalla de bloqueo -->
+        <div data-reveal style="--reveal-delay: 150ms" class="flex justify-center lg:justify-end">
+          <div data-tilt-area class="[perspective:1200px]">
+            <div data-tilt class="relative w-[300px] transition-transform duration-300 ease-out will-change-transform">
+              <!-- Halo de luz -->
+              <div aria-hidden="true" class="absolute -inset-8 -z-10 rounded-[4rem] bg-linear-to-br from-teal-400/35 via-cyan-500/10 to-indigo-500/35 blur-3xl"></div>
+
+              <!-- Botones laterales -->
+              <span aria-hidden="true" class="absolute top-[7.25rem] -left-[3px] h-7 w-[3px] rounded-l bg-zinc-600"></span>
+              <span aria-hidden="true" class="absolute top-[9.75rem] -left-[3px] h-12 w-[3px] rounded-l bg-zinc-600"></span>
+              <span aria-hidden="true" class="absolute top-[13.5rem] -left-[3px] h-12 w-[3px] rounded-l bg-zinc-600"></span>
+              <span aria-hidden="true" class="absolute top-[10.75rem] -right-[3px] h-[4.5rem] w-[3px] rounded-r bg-zinc-600"></span>
+
+              <!-- Marco de titanio + bisel -->
+              <div class="rounded-[3.4rem] bg-linear-to-b from-zinc-500 via-zinc-700 to-zinc-600 p-[3px] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85)]">
+                <div class="rounded-[3.25rem] bg-black p-[10px]">
+                  <div class="relative aspect-[9/19.5] overflow-hidden rounded-[2.65rem] text-white">
+                    <!-- Fondo de pantalla: tu foto (public/foto.jpg) teñida con el degradado -->
+                    <div class="phone-wallpaper absolute inset-0"></div>
+                    <img src="foto.jpg" alt="Foto de David Reyes" data-fallback class="absolute inset-0 size-full object-cover object-top opacity-90 mix-blend-luminosity" />
+                    <div class="absolute inset-0 bg-linear-to-b from-black/25 via-transparent to-black/75"></div>
+                    <div class="phone-glare absolute inset-0"></div>
+
+                    <!-- Dynamic Island con Live Activity -->
+                    <div aria-hidden="true" class="island-live absolute top-[11px] left-1/2 z-20 h-[27px] -translate-x-1/2 overflow-hidden rounded-full bg-black">
+                      <div class="island-live__build absolute inset-0 flex items-center gap-2 px-3 text-[10px] font-semibold whitespace-nowrap">
+                        <span class="size-1.5 shrink-0 rounded-full bg-ios-orange"></span>
+                        <span class="font-mono text-white/85">mvn clean install</span>
+                        <span class="island-live__bar ml-auto h-1 w-9 shrink-0 overflow-hidden rounded-full bg-white/15"><span class="block h-full rounded-full bg-ios-orange"></span></span>
+                      </div>
+                      <div class="island-live__done absolute inset-0 flex items-center justify-center gap-1.5 text-[10px] font-bold tracking-wide whitespace-nowrap text-ios-green">
+                        <svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+                        BUILD SUCCESS
+                      </div>
+                    </div>
+
+                    <!-- Barra de estado -->
+                    <div class="phone-status relative z-10 flex items-center justify-between px-6 pt-[15px] text-[13px] font-semibold" aria-hidden="true">
+                      <span data-clock class="tabular-nums">9:41</span>
+                      <span class="flex items-center gap-1">
+                        <svg class="h-[11px] w-[17px]" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1" /><rect x="5" y="5.5" width="3" height="6.5" rx="1" /><rect x="10" y="3" width="3" height="9" rx="1" /><rect x="15" y="0" width="3" height="12" rx="1" /></svg>
+                        <svg class="h-[11px] w-[15px]" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .4C5.2.4 2.7 1.5.8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4Zm0 3.6c1.4 0 2.6.5 3.5 1.4l1.2-1.3A6.8 6.8 0 0 0 8 4c-1.8 0-3.5.7-4.7 1.9l1.2 1.3c.9-.9 2.1-1.4 3.5-1.4Zm0 3.6c-.5 0-1 .2-1.3.5L8 11.3l1.3-1.4c-.3-.3-.8-.5-1.3-.5Z" /></svg>
+                        <span class="relative flex h-[11px] w-[23px] items-center rounded-[3.5px] border border-white/40 p-[1.5px]">
+                          <span class="h-full w-[78%] rounded-[2px] bg-white"></span>
+                          <span class="absolute top-1/2 -right-[3.5px] h-1 w-[1.5px] -translate-y-1/2 rounded-r-sm bg-white/40"></span>
+                        </span>
+                      </span>
+                    </div>
+
+                    <!-- Fecha + nombre en lugar del reloj -->
+                    <div class="relative z-10 mt-7 text-center">
+                      <p data-date class="text-[15px] font-semibold text-white/85">viernes, 27 de noviembre</p>
+                      <p class="font-rounded text-[4.6rem] leading-[0.95] font-bold tracking-[-0.03em] text-white/95 [text-shadow:0_2px_30px_rgba(0,0,0,0.35)]">David</p>
+                      <p class="mt-1.5 text-sm font-medium text-white/75">Java Developer</p>
+
+                      <!-- Widgets de la pantalla de bloqueo -->
+                      <div class="mt-4 flex items-center justify-center gap-2.5">
+                        <div class="relative grid size-[3.35rem] place-items-center rounded-full bg-white/10 backdrop-blur-md">
+                          <svg viewBox="0 0 36 36" class="absolute inset-0 size-full -rotate-90" aria-hidden="true">
+                            <circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="3" class="text-white/15" />
+                            <circle data-experience-ring cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="92 100" class="text-white" />
+                          </svg>
+                          <span class="relative text-center leading-none">
+                            <span data-experience-months class="block text-[15px] font-bold">11</span>
+                            <span data-experience-unit class="text-[7px] font-bold tracking-wider text-white/70 uppercase">meses</span>
+                          </span>
+                        </div>
+                        <div class="flex h-[3.35rem] w-[9.75rem] flex-col justify-center rounded-2xl bg-white/10 px-3 text-left backdrop-blur-md">
+                          <p class="text-[10px] font-semibold tracking-wide text-white/60 uppercase">Inetum</p>
+                          <p class="text-[13px] leading-tight font-semibold whitespace-nowrap">Java · SOAP · Oracle</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Notificación -->
+                    <div class="absolute inset-x-2.5 bottom-[4.9rem] z-10 flex items-center gap-2.5 rounded-[1.35rem] bg-white/[0.13] p-2 ring-1 ring-white/15 backdrop-blur-xl">
+                      <span class="relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-full bg-linear-to-br from-teal-300 to-cyan-600 text-sm font-bold text-zinc-950">
+                        DR
+                        <img src="foto.jpg" alt="" data-fallback class="absolute inset-0 size-full object-cover" />
+                      </span>
+                      <div class="min-w-0 flex-1">
+                        <p class="truncate text-[12px] font-semibold">@reyes20-dev</p>
+                        <p class="flex items-center gap-1.5 text-xs text-white/70"><span class="size-1.5 rounded-full bg-ios-green"></span>En línea</p>
+                      </div>
+                      <a href="#contacto" class="shrink-0 rounded-full bg-white/90 px-3 py-1.5 text-[11px] font-semibold text-zinc-900 transition hover:bg-white active:scale-95">Contáctame</a>
+                    </div>
+
+                    <!-- Linterna, cámara y barra de inicio -->
+                    <div aria-hidden="true" class="absolute inset-x-0 bottom-6 z-10 flex justify-between px-8">
+                      <span class="grid size-11 place-items-center rounded-full bg-black/35 backdrop-blur-md">
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 3h8v3l-2 4v10a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V10L8 6Z" /><path d="M12 13v2" /></svg>
+                      </span>
+                      <span class="grid size-11 place-items-center rounded-full bg-black/35 backdrop-blur-md">
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.5-2h6l1.5 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5Z" /><circle cx="12" cy="13" r="3.5" /></svg>
+                      </span>
+                    </div>
+                    <span aria-hidden="true" class="absolute bottom-2 left-1/2 z-10 h-[5px] w-[7.5rem] -translate-x-1/2 rounded-full bg-white/85"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SOBRE MÍ ===================== -->
+      <section id="sobre-mi" data-section="Sobre mí" class="mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8">
+        <div data-reveal class="rounded-[2.25rem] bg-zinc-950/70 p-6 shadow-[0_0_50px_-12px_rgba(139,92,246,0.55)] ring-1 ring-violet-400/40 sm:p-10">
+          <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14">
+            <div>
+              <p class="eyebrow text-violet-300">Sobre mí</p>
+              <h2 class="section-title">Backend en Java, con mentalidad de depurador.</h2>
+              <div class="mt-6 space-y-4 leading-relaxed text-pretty text-zinc-400">
+                <p>
+                  Soy David, desarrollador en Colombia. En Inetum trabajo sobre plataformas de tramitación de expedientes: escribo reglas de negocio,
+                  integro servicios SOAP, mantengo schedulers y trabajo con Oracle, todo dentro de proyectos Maven multi-módulo.
+                </p>
+                <p>
+                  Me formé en el SENA como Tecnólogo en Análisis y Desarrollo de Software y hoy estudio Ingeniería de Software en la Iberoamericana,
+                  mientras trabajo tiempo completo.
+                </p>
+                <p>
+                  Antes de cambiar una línea prefiero entender el flujo: reproduzco el error, pongo breakpoints y dejo el cambio documentado para el
+                  siguiente que llegue.
+                </p>
+              </div>
+            </div>
+
+            <!-- Widgets estilo iOS -->
+            <div class="grid grid-cols-2 gap-3 sm:gap-4">
+              <article class="widget">
+                <p class="widget-label text-ios-orange">💼 Experiencia</p>
+                <p data-experience class="mt-auto text-[1.7rem] leading-tight font-bold tracking-tight">11 meses</p>
+                <p class="text-sm text-zinc-400">en Inetum, desde dic. 2025</p>
+              </article>
+
+              <article class="widget bg-[radial-gradient(120%_90%_at_100%_0%,rgba(20,184,166,0.18),transparent_60%)]">
+                <p class="widget-label text-ios-teal">📍 Colombia</p>
+                <p data-clock class="mt-auto text-[2.1rem] leading-tight font-semibold tracking-tight tabular-nums">--:--</p>
+                <p class="text-sm text-zinc-400">hora local · GMT-5</p>
+              </article>
+
+              <article class="widget">
+                <p class="widget-label text-ios-indigo">🎓 Estudiando</p>
+                <p class="mt-auto text-lg leading-snug font-semibold">Ingeniería de Software</p>
+                <p class="text-sm text-zinc-400">Iberoamericana</p>
+              </article>
+
+              <article class="widget">
+                <p class="widget-label text-ios-green">✅ Tecnólogo</p>
+                <p class="mt-auto text-lg leading-snug font-semibold">Análisis y Desarrollo de Software</p>
+                <p class="text-sm text-zinc-400">SENA · 2025</p>
+              </article>
+
+              <article class="widget col-span-2 min-h-0">
+                <p class="widget-label text-ios-pink">⌘ Cómo programo</p>
+                <ul class="list-check mt-4 grid gap-x-6 gap-y-2.5 text-sm text-zinc-300 sm:grid-cols-2">
+                  <li>Javadoc en cada método</li>
+                  <li>Guards positivos y un solo return</li>
+                  <li>Excepciones capturadas por tipo</li>
+                  <li>Logs con placeholders, sin concatenar</li>
+                  <li>Una rama por ticket</li>
+                  <li>Breakpoints antes de tocar código</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== EXPERIENCIA ===================== -->
+      <section id="experiencia" data-section="Experiencia" class="mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8">
+        <header data-reveal class="max-w-2xl">
+          <p class="eyebrow text-ios-orange">Experiencia</p>
+          <h2 class="section-title">Dónde he trabajado y estudiado</h2>
+        </header>
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+          <!-- Trabajo -->
+          <div class="space-y-5">
+            <article data-reveal class="rounded-[1.75rem] bg-white/[0.04] p-6 ring-1 ring-white/10 sm:p-7">
+              <div class="flex items-start gap-4">
+                <span class="app-icon size-12 shrink-0 bg-linear-to-br from-sky-400 to-blue-600 text-2xl">💼</span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h3 class="text-lg font-semibold">Junior Java Developer</h3>
+                    <span class="text-sm text-zinc-500">dic. 2025 — hoy</span>
+                  </div>
+                  <p class="text-sm text-zinc-400">Inetum · <span data-experience>11 meses</span></p>
+                </div>
+              </div>
+              <ul class="list-check mt-5 space-y-3 text-sm leading-relaxed text-zinc-300">
+                <li>Desarrollo evolutivo y correctivo sobre una plataforma BPM de tramitación de expedientes (Java 8, Maven multi-módulo, Tomcat 9, Oracle).</li>
+                <li>Integraciones SOAP, schedulers de publicación de documentos y reglas de negocio configurables.</li>
+                <li>Depuración remota con breakpoints, reproducción de errores y matrices de pruebas por código de error.</li>
+                <li>Una rama por ticket en Git, revisiones de calidad (Javadoc, manejo de excepciones) y entornos locales con Docker Compose sobre WSL.</li>
+              </ul>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="chip">Java 8</span><span class="chip">Maven</span><span class="chip">Tomcat</span><span class="chip">Oracle</span><span class="chip">SOAP</span><span class="chip">Docker</span><span class="chip">Git</span>
+              </div>
+            </article>
+
+            <article data-reveal class="rounded-[1.75rem] bg-white/[0.04] p-6 ring-1 ring-white/10 sm:p-7">
+              <div class="flex items-start gap-4">
+                <span class="app-icon size-12 shrink-0 bg-linear-to-br from-emerald-400 to-teal-600 text-2xl">🛠️</span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h3 class="text-lg font-semibold">Desarrollador de Software</h3>
+                    <span class="text-sm text-zinc-500">abr. 2025 — oct. 2025</span>
+                  </div>
+                  <p class="text-sm text-zinc-400">SENA</p>
+                </div>
+              </div>
+              <ul class="list-check mt-5 space-y-3 text-sm leading-relaxed text-zinc-300">
+                <li>Aplicaciones web con Java/Spring Boot y React, bases de datos MySQL y soporte a sitios en WordPress.</li>
+              </ul>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="chip">Spring Boot</span><span class="chip">React</span><span class="chip">MySQL</span><span class="chip">WordPress</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Formación: lista agrupada estilo Ajustes -->
+          <div data-reveal style="--reveal-delay: 120ms">
+            <h3 class="mb-3 px-4 text-xs font-semibold tracking-wider text-zinc-500 uppercase">Formación</h3>
+            <ul class="overflow-hidden rounded-[1.5rem] bg-white/[0.04] ring-1 ring-white/10">
+              <li class="group/row flex items-center gap-3 pl-4">
+                <span class="app-icon size-8 shrink-0 bg-ios-indigo text-base">🎓</span>
+                <div class="flex min-w-0 flex-1 items-center gap-3 border-t border-white/10 py-3.5 pr-4 group-first/row:border-t-0">
+                  <div class="min-w-0 flex-1">
+                    <p class="font-medium">Ingeniería de Software</p>
+                    <p class="text-sm text-zinc-500">Corporación Universitaria Iberoamericana</p>
+                  </div>
+                  <span class="shrink-0 rounded-full bg-ios-green/15 px-2.5 py-0.5 text-xs font-semibold text-ios-green">En curso</span>
+                </div>
+              </li>
+              <li class="group/row flex items-center gap-3 pl-4">
+                <span class="app-icon size-8 shrink-0 bg-green-600 text-base">💻</span>
+                <div class="flex min-w-0 flex-1 items-center gap-3 border-t border-white/10 py-3.5 pr-4 group-first/row:border-t-0">
+                  <div class="min-w-0 flex-1">
+                    <p class="font-medium">Tecnólogo en Análisis y Desarrollo de Software</p>
+                    <p class="text-sm text-zinc-500">SENA</p>
+                  </div>
+                  <span class="shrink-0 text-sm text-zinc-500">2025</span>
+                </div>
+              </li>
+              <li class="group/row flex items-center gap-3 pl-4">
+                <span class="app-icon size-8 shrink-0 bg-lime-600 text-base">📱</span>
+                <div class="flex min-w-0 flex-1 items-center gap-3 border-t border-white/10 py-3.5 pr-4 group-first/row:border-t-0">
+                  <div class="min-w-0 flex-1">
+                    <p class="font-medium">Desarrollo de Aplicaciones Móviles Android</p>
+                    <p class="text-sm text-zinc-500">SENA</p>
+                  </div>
+                  <span class="shrink-0 text-sm text-zinc-500">2025</span>
+                </div>
+              </li>
+              <li class="group/row flex items-center gap-3 pl-4">
+                <span class="app-icon size-8 shrink-0 bg-ios-orange text-base">☕</span>
+                <div class="flex min-w-0 flex-1 items-center gap-3 border-t border-white/10 py-3.5 pr-4 group-first/row:border-t-0">
+                  <div class="min-w-0 flex-1">
+                    <p class="font-medium">Diplomado en Programación Java</p>
+                    <p class="text-sm text-zinc-500">Politécnico de Colombia</p>
+                  </div>
+                  <span class="shrink-0 text-sm text-zinc-500">2023 — 2025</span>
+                </div>
+              </li>
+              <li class="group/row flex items-center gap-3 pl-4">
+                <span class="app-icon size-8 shrink-0 bg-red-600 text-base">🗄️</span>
+                <div class="flex min-w-0 flex-1 items-center gap-3 border-t border-white/10 py-3.5 pr-4 group-first/row:border-t-0">
+                  <div class="min-w-0 flex-1">
+                    <p class="font-medium">Oracle AI Database Foundations Associate</p>
+                    <p class="text-sm text-zinc-500">Oracle University</p>
+                  </div>
+                  <span class="shrink-0 rounded-full bg-ios-green/15 px-2.5 py-0.5 text-xs font-semibold text-ios-green">En curso</span>
+                </div>
+              </li>
+              <li class="group/row flex items-center gap-3 pl-4">
+                <span class="app-icon size-8 shrink-0 bg-sky-500 text-base">📲</span>
+                <div class="flex min-w-0 flex-1 items-center gap-3 border-t border-white/10 py-3.5 pr-4 group-first/row:border-t-0">
+                  <div class="min-w-0 flex-1">
+                    <p class="font-medium">Desarrollo con Flutter</p>
+                    <p class="text-sm text-zinc-500">Curso</p>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== PROYECTOS ===================== -->
+      <section id="proyectos" data-section="Proyectos" class="mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8">
+        <div data-reveal class="flex flex-wrap items-end justify-between gap-6">
+          <header>
+            <p class="eyebrow text-ios-teal">Proyectos</p>
+            <h2 class="section-title">Lo que he construido</h2>
+          </header>
+
+          <!-- Control segmentado para filtrar -->
+          <div role="group" aria-label="Filtrar proyectos" data-segmented="filter" class="relative flex max-w-full overflow-x-auto rounded-full bg-white/[0.06] p-1 ring-1 ring-white/10">
+            <span
+              data-thumb
+              aria-hidden="true"
+              class="absolute inset-y-1 left-0 w-0 rounded-full bg-white/15 opacity-0 transition-[transform,width,opacity] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]"
+            ></span>
+            <button type="button" data-filter="todos" aria-pressed="true" class="relative shrink-0 rounded-full px-4 py-1.5 text-sm font-medium text-zinc-400 transition-colors aria-pressed:text-white">Todos</button>
+            <button type="button" data-filter="trabajo" aria-pressed="false" class="relative shrink-0 rounded-full px-4 py-1.5 text-sm font-medium text-zinc-400 transition-colors aria-pressed:text-white">Trabajo</button>
+            <button type="button" data-filter="universidad" aria-pressed="false" class="relative shrink-0 rounded-full px-4 py-1.5 text-sm font-medium text-zinc-400 transition-colors aria-pressed:text-white">Universidad</button>
+            <button type="button" data-filter="github" aria-pressed="false" class="relative shrink-0 rounded-full px-4 py-1.5 text-sm font-medium text-zinc-400 transition-colors aria-pressed:text-white">GitHub</button>
+          </div>
+        </div>
+
+        <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <!-- Destacado: trabajo -->
+          <article data-category="trabajo" data-reveal class="project group/card flex flex-col overflow-hidden md:col-span-2 lg:flex-row">
+            <div class="relative flex h-48 shrink-0 flex-col items-center justify-center gap-8 bg-linear-to-br from-orange-500/40 via-rose-500/15 to-transparent lg:h-auto lg:w-[38%]">
+              <span class="app-icon size-20 bg-linear-to-br from-orange-400 to-rose-500 text-4xl transition duration-500 group-hover/card:scale-105">🗂️</span>
+              <!-- Mini interfaz decorativa: bandeja de expedientes -->
+              <div aria-hidden="true" class="hidden w-[78%] space-y-2 lg:block">
+                <div class="flex items-center gap-3 rounded-xl bg-black/25 px-3 py-2.5 ring-1 ring-white/10"><span class="size-6 rounded-md bg-white/15"></span><span class="h-2 flex-1 rounded-full bg-white/20"></span><span class="h-4 w-12 rounded-full bg-ios-green/40"></span></div>
+                <div class="flex items-center gap-3 rounded-xl bg-black/25 px-3 py-2.5 ring-1 ring-white/10"><span class="size-6 rounded-md bg-white/15"></span><span class="h-2 w-2/3 rounded-full bg-white/20"></span><span class="ml-auto h-4 w-12 rounded-full bg-ios-orange/40"></span></div>
+                <div class="flex items-center gap-3 rounded-xl bg-black/25 px-3 py-2.5 ring-1 ring-white/10"><span class="size-6 rounded-md bg-white/15"></span><span class="h-2 w-1/2 rounded-full bg-white/20"></span><span class="ml-auto h-4 w-12 rounded-full bg-ios-blue/40"></span></div>
+              </div>
+            </div>
+            <div class="flex flex-1 flex-col p-6 sm:p-7">
+              <p class="eyebrow text-ios-orange">Trabajo · Inetum</p>
+              <h3 class="mt-1.5 text-2xl font-bold tracking-tight">Gestión de expedientes</h3>
+              <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+                Plataforma BPM de tramitación de expedientes para clientes institucionales en España. El código es privado; esto es lo que aporté.
+              </p>
+              <ul class="list-check mt-4 space-y-2.5 text-sm leading-relaxed text-zinc-300">
+                <li>Errores trazables en un scheduler de documentos: códigos no reintentables y matriz de pruebas.</li>
+                <li>Servicios SOAP con Axis y JAXB: autenticación por token y nuevos tipos de identificación.</li>
+                <li>Refactor de reglas de negocio con el patrón Template Method.</li>
+                <li>Entorno local con Docker Compose: Tomcat, Oracle y SSO con CAS + OpenLDAP.</li>
+              </ul>
+              <div class="mt-auto flex flex-wrap items-center gap-2 pt-6">
+                <span class="chip">Java 8</span><span class="chip">SOAP</span><span class="chip">Oracle</span><span class="chip">Docker</span>
+                <span class="ml-auto inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-500">
+                  <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+                  Privado
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <article data-category="universidad" data-reveal class="project group/card flex flex-col overflow-hidden">
+            <div class="flex h-40 items-center justify-center bg-linear-to-br from-teal-500/35 via-emerald-500/10 to-transparent">
+              <span class="app-icon size-16 bg-linear-to-br from-teal-400 to-emerald-600 text-3xl transition duration-500 group-hover/card:scale-105">🐾</span>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <p class="eyebrow text-ios-teal">Universidad · Web</p>
+              <h3 class="mt-1.5 text-xl font-bold tracking-tight">HuellasWeb</h3>
+              <p class="mt-2 text-sm leading-relaxed text-zinc-400">Aplicación web para un centro veterinario de Villavicencio, con React en el frontend y Node.js + Express en el backend.</p>
+              <div class="mt-auto flex flex-wrap gap-2 pt-5"><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Express</span></div>
+              <div class="mt-5 flex items-center justify-between border-t border-white/[0.06] pt-4">
+                <span class="text-xs text-zinc-500">reyes20-dev/huellasweb</span>
+                <a href="https://github.com/reyes20-dev/huellasweb" target="_blank" rel="noopener noreferrer" class="get-btn">VER</a>
+              </div>
+            </div>
+          </article>
+
+          <article data-category="github" data-reveal class="project group/card flex flex-col overflow-hidden">
+            <div class="flex h-40 items-center justify-center bg-linear-to-br from-indigo-500/35 via-violet-500/10 to-transparent">
+              <span class="app-icon size-16 bg-linear-to-br from-indigo-300 to-violet-500 text-3xl transition duration-500 group-hover/card:scale-105">⚖️</span>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <p class="eyebrow text-violet-300">GitHub · Web</p>
+              <h3 class="mt-1.5 text-xl font-bold tracking-tight">Consultorio Jurídico</h3>
+              <p class="mt-2 text-sm leading-relaxed text-zinc-400">Sistema web para la gestión de un consultorio jurídico.</p>
+              <div class="mt-auto flex flex-wrap gap-2 pt-5"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">MySQL</span></div>
+              <div class="mt-5 flex items-center justify-between border-t border-white/[0.06] pt-4">
+                <span class="text-xs text-zinc-500">reyes20-dev/consultorio-juridico</span>
+                <a href="https://github.com/reyes20-dev/consultorio-juridico" target="_blank" rel="noopener noreferrer" class="get-btn">VER</a>
+              </div>
+            </div>
+          </article>
+
+          <article data-category="github" data-reveal class="project group/card flex flex-col overflow-hidden">
+            <div class="flex h-40 items-center justify-center bg-linear-to-br from-sky-500/35 via-blue-500/10 to-transparent">
+              <span class="app-icon size-16 bg-linear-to-br from-sky-400 to-blue-600 text-3xl transition duration-500 group-hover/card:scale-105">🔐</span>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <p class="eyebrow text-ios-teal">GitHub · Web</p>
+              <h3 class="mt-1.5 text-xl font-bold tracking-tight">Casillero Digital</h3>
+              <p class="mt-2 text-sm leading-relaxed text-zinc-400">Plataforma para almacenar y organizar documentos e información importante de forma segura.</p>
+              <div class="mt-auto flex flex-wrap gap-2 pt-5"><span class="chip">Gestión documental</span><span class="chip">Web</span></div>
+              <div class="mt-5 flex items-center justify-between border-t border-white/[0.06] pt-4">
+                <span class="text-xs text-zinc-500">reyes20-dev/casillero-digital</span>
+                <a href="https://github.com/reyes20-dev/casillero-digital" target="_blank" rel="noopener noreferrer" class="get-btn">VER</a>
+              </div>
+            </div>
+          </article>
+
+          <article data-category="universidad" data-reveal class="project group/card flex flex-col overflow-hidden">
+            <div class="flex h-40 items-center justify-center bg-linear-to-br from-amber-500/35 via-yellow-500/10 to-transparent">
+              <span class="app-icon size-16 bg-linear-to-br from-amber-400 to-orange-600 text-3xl transition duration-500 group-hover/card:scale-105">📚</span>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <p class="eyebrow text-ios-orange">Universidad · Mantenimiento</p>
+              <h3 class="mt-1.5 text-xl font-bold tracking-tight">Gestión de biblioteca</h3>
+              <p class="mt-2 text-sm leading-relaxed text-zinc-400">App en Flask + SQLite sobre la que apliqué ingeniería inversa y control de versiones con cinco ramas feature.</p>
+              <div class="mt-auto flex flex-wrap gap-2 pt-5"><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">SQLite</span><span class="chip">JavaScript</span></div>
+              <div class="mt-5 flex items-center justify-between border-t border-white/[0.06] pt-4">
+                <span class="text-xs text-zinc-500">Mantenimiento de Software</span>
+                <span class="text-xs font-semibold text-zinc-500">Académico</span>
+              </div>
+            </div>
+          </article>
+
+          <article data-category="universidad" data-reveal class="project group/card flex flex-col overflow-hidden">
+            <div class="flex h-40 items-center justify-center bg-linear-to-br from-lime-500/30 via-green-500/10 to-transparent">
+              <span class="app-icon size-16 bg-linear-to-br from-lime-400 to-green-600 text-3xl transition duration-500 group-hover/card:scale-105">📦</span>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <p class="eyebrow text-ios-green">Universidad · Gestión</p>
+              <h3 class="mt-1.5 text-xl font-bold tracking-tight">Pedidos e inventario</h3>
+              <p class="mt-2 text-sm leading-relaxed text-zinc-400">Formulación de una app web de pedidos e inventario para una distribuidora de agroinsumos en el Meta.</p>
+              <div class="mt-auto flex flex-wrap gap-2 pt-5"><span class="chip">Formulación</span><span class="chip">Gestión de proyectos</span></div>
+              <div class="mt-5 flex items-center justify-between border-t border-white/[0.06] pt-4">
+                <span class="text-xs text-zinc-500">Proyecto de Software</span>
+                <span class="text-xs font-semibold text-zinc-500">Académico</span>
+              </div>
+            </div>
+          </article>
+
+          <article data-category="universidad" data-reveal class="project group/card flex flex-col overflow-hidden">
+            <div class="flex h-40 items-center justify-center bg-linear-to-br from-cyan-500/30 via-slate-500/10 to-transparent">
+              <span class="app-icon size-16 bg-linear-to-br from-cyan-400 to-slate-600 text-3xl transition duration-500 group-hover/card:scale-105">🏛️</span>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <p class="eyebrow text-ios-teal">Universidad · Arquitectura</p>
+              <h3 class="mt-1.5 text-xl font-bold tracking-tight">PSDT</h3>
+              <p class="mt-2 text-sm leading-relaxed text-zinc-400">Propuesta de arquitectura para una Plataforma de Servicios Digitales Tributarios, con la DIAN como caso de estudio.</p>
+              <div class="mt-auto flex flex-wrap gap-2 pt-5"><span class="chip">Arquitectura de software</span><span class="chip">Caso de estudio</span></div>
+              <div class="mt-5 flex items-center justify-between border-t border-white/[0.06] pt-4">
+                <span class="text-xs text-zinc-500">Arquitectura de Software</span>
+                <span class="text-xs font-semibold text-zinc-500">Académico</span>
+              </div>
+            </div>
+          </article>
+
+          <article data-category="universidad" data-reveal class="project group/card flex flex-col overflow-hidden">
+            <div class="flex h-40 items-center justify-center bg-linear-to-br from-pink-500/30 via-purple-500/10 to-transparent">
+              <span class="app-icon size-16 bg-linear-to-br from-pink-400 to-purple-600 text-3xl transition duration-500 group-hover/card:scale-105">🧠</span>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <p class="eyebrow text-ios-pink">Universidad · Investigación</p>
+              <h3 class="mt-1.5 text-xl font-bold tracking-tight">IA generativa y productividad</h3>
+              <p class="mt-2 text-sm leading-relaxed text-zinc-400">Investigación sobre la adopción de herramientas de IA generativa y su efecto en la productividad de desarrolladores en Bogotá.</p>
+              <div class="mt-auto flex flex-wrap gap-2 pt-5"><span class="chip">Investigación</span><span class="chip">IA generativa</span></div>
+              <div class="mt-5 flex items-center justify-between border-t border-white/[0.06] pt-4">
+                <span class="text-xs text-zinc-500">Investigación II</span>
+                <span class="text-xs font-semibold text-zinc-500">Académico</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===================== STACK (Centro de control) ===================== -->
+      <section id="stack" data-section="Stack" class="mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8">
+        <header data-reveal class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="eyebrow text-ios-purple">Stack</p>
+            <h2 class="section-title">Mi centro de control</h2>
+          </div>
+          <p class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-zinc-400">
+            <span class="flex items-center gap-2"><span class="size-2.5 rounded-full bg-white"></span>Lo uso a diario</span>
+            <span class="flex items-center gap-2"><span class="size-2.5 rounded-full bg-white/25"></span>Lo he usado en proyectos</span>
+          </p>
+        </header>
+
+        <ul data-reveal class="mt-10 grid grid-cols-4 gap-3 sm:grid-cols-6 lg:grid-cols-8">
+          <!-- "Sonando ahora": Java -->
+          <li class="col-span-4 row-span-2 flex flex-col justify-between gap-5 rounded-[1.6rem] bg-white/[0.06] p-5 ring-1 ring-white/10 backdrop-blur-xl sm:col-span-2">
+            <div class="flex items-center gap-3">
+              <span class="app-icon size-14 shrink-0 bg-linear-to-br from-orange-400 via-red-500 to-rose-600 text-2xl">☕</span>
+              <div class="min-w-0">
+                <p class="text-[11px] font-semibold tracking-wide text-zinc-400 uppercase">Sonando ahora</p>
+                <p class="truncate text-lg font-bold">Java 8</p>
+                <p class="truncate text-sm text-zinc-400">Spring Boot · Maven</p>
+              </div>
+            </div>
+            <div>
+              <div class="h-1.5 overflow-hidden rounded-full bg-white/15"><div class="now-playing__bar h-full rounded-full bg-white"></div></div>
+              <div class="mt-1.5 flex justify-between text-[11px] text-zinc-500 tabular-nums"><span>2023</span><span>hoy</span></div>
+              <div class="mt-3 flex items-center justify-center gap-9" aria-hidden="true">
+                <svg class="size-6" viewBox="0 0 24 24" fill="currentColor"><path d="M11 7v10L4 12Zm9 0v10l-7-5Z" /></svg>
+                <svg class="size-7" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+                <svg class="size-6" viewBox="0 0 24 24" fill="currentColor"><path d="M13 7v10l7-5Zm-9 0v10l7-5Z" /></svg>
+              </div>
+            </div>
+          </li>
+
+          <!-- Encendidos: uso diario -->
+          <li class="tile tile--on"><span class="tile__icon">📦</span><span class="tile__label">Maven</span></li>
+          <li class="tile tile--on"><span class="tile__icon">🗄️</span><span class="tile__label">Oracle SQL</span></li>
+          <li class="tile tile--on"><span class="tile__icon">🧼</span><span class="tile__label">SOAP · JAXB</span></li>
+          <li class="tile tile--on"><span class="tile__icon">🐈</span><span class="tile__label">Tomcat</span></li>
+          <li class="tile tile--on"><span class="tile__icon">🐳</span><span class="tile__label">Docker</span></li>
+          <li class="tile tile--on"><span class="tile__icon">🌿</span><span class="tile__label">Git</span></li>
+          <li class="tile tile--on"><span class="tile__icon">🐧</span><span class="tile__label">WSL · Linux</span></li>
+          <li class="tile tile--on"><span class="tile__icon">🐞</span><span class="tile__label">Debugger</span></li>
+
+          <!-- Apagados: proyectos y estudios -->
+          <li class="tile"><span class="tile__icon">🍃</span><span class="tile__label">Spring Boot</span></li>
+          <li class="tile"><span class="tile__icon">🐬</span><span class="tile__label">MySQL</span></li>
+          <li class="tile"><span class="tile__icon">💾</span><span class="tile__label">SQLite</span></li>
+          <li class="tile"><span class="tile__icon">⚛️</span><span class="tile__label">React</span></li>
+          <li class="tile"><span class="tile__icon">🟩</span><span class="tile__label">Node.js</span></li>
+          <li class="tile"><span class="tile__icon">🟨</span><span class="tile__label">JavaScript</span></li>
+          <li class="tile"><span class="tile__icon">🌊</span><span class="tile__label">Tailwind</span></li>
+          <li class="tile"><span class="tile__icon">🧱</span><span class="tile__label">HTML · CSS</span></li>
+          <li class="tile"><span class="tile__icon">🐍</span><span class="tile__label">Python</span></li>
+          <li class="tile"><span class="tile__icon">📲</span><span class="tile__label">Flutter</span></li>
+          <li class="tile"><span class="tile__icon">🔐</span><span class="tile__label">LDAP · SSO</span></li>
+          <li class="tile"><span class="tile__icon">📐</span><span class="tile__label">UML</span></li>
+        </ul>
+      </section>
+
+      <!-- ===================== CONTACTO (iMessage) ===================== -->
+      <section
+        id="contacto"
+        data-section="Contacto"
+        data-email="davidjulianreyescruz14@gmail.com"
+        class="mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8"
+      >
+        <div class="grid items-center gap-12 lg:grid-cols-2">
+          <div data-reveal>
+            <p class="eyebrow text-ios-blue">Contacto</p>
+            <h2 class="section-title">¿Hablamos?</h2>
+            <p class="mt-4 max-w-md leading-relaxed text-pretty text-zinc-400">
+              Si tienes una vacante, un proyecto o quieres hablar de Java, escríbeme. Manda el mensaje desde el chat y se abrirá tu correo con el texto
+              listo.
+            </p>
+
+            <div class="mt-8 grid max-w-md grid-cols-4 gap-2.5">
+              <a href="mailto:davidjulianreyescruz14@gmail.com" class="action-btn">
+                <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 7 8 6 8-6" /></svg>
+                <span>correo</span>
+              </a>
+              <button type="button" data-copy-email class="action-btn">
+                <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" /><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15" /></svg>
+                <span>copiar</span>
+              </button>
+              <a href="https://www.linkedin.com/in/david-julian-reyes-cruz-5b87a9352" target="_blank" rel="noopener noreferrer" class="action-btn">
+                <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5" /><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18" /></svg>
+                <span>LinkedIn</span>
+              </a>
+              <a href="https://github.com/reyes20-dev" target="_blank" rel="noopener noreferrer" class="action-btn">
+                <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" /></svg>
+                <span>GitHub</span>
+              </a>
+            </div>
+            <p class="mt-4 text-sm break-all text-zinc-500">davidjulianreyescruz14@gmail.com</p>
+          </div>
+
+          <!-- Chat estilo iMessage -->
+          <div data-reveal style="--reveal-delay: 120ms" class="mx-auto w-full max-w-md overflow-hidden rounded-[2rem] bg-black/50 ring-1 ring-white/10 backdrop-blur-xl">
+            <div class="flex flex-col items-center gap-1.5 border-b border-white/10 bg-white/[0.04] py-4">
+              <span class="relative grid size-12 place-items-center overflow-hidden rounded-full bg-linear-to-br from-zinc-400 to-zinc-600 text-base font-semibold text-white">
+                DR
+                <img src="foto.jpg" alt="" data-fallback class="absolute inset-0 size-full object-cover" />
+              </span>
+              <p class="flex items-center gap-1 text-xs text-zinc-300">
+                David Reyes
+                <svg class="size-3 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+              </p>
+            </div>
+
+            <div data-chat class="flex flex-col gap-1.5 px-4 py-5" aria-live="polite">
+              <p class="mb-2 text-center text-[11px] text-zinc-500">iMessage<br />Hoy <span data-clock>--:--</span></p>
+              <p class="bubble bubble-in">Hola David 👋 vi tu portafolio.</p>
+              <p class="bubble bubble-out mt-2">¡Hola! Gracias por pasar 🙌</p>
+              <p class="bubble bubble-out">Escríbeme por aquí y te respondo por correo.</p>
+              <p data-delivered class="mt-0.5 text-right text-[11px] text-zinc-500">Entregado</p>
+            </div>
+
+            <form data-contact-form class="flex items-end gap-2 border-t border-white/10 px-3 py-3">
+              <label for="mensaje" class="sr-only">Tu mensaje</label>
+              <textarea
+                id="mensaje"
+                name="mensaje"
+                rows="1"
+                placeholder="iMessage"
+                class="max-h-28 min-h-9 flex-1 resize-none rounded-[1.1rem] bg-transparent px-3.5 py-2 text-[15px] leading-5 ring-1 ring-white/20 transition placeholder:text-zinc-500 focus:ring-white/40 focus:outline-none"
+              ></textarea>
+              <button type="submit" aria-label="Enviar mensaje" class="grid size-9 shrink-0 place-items-center rounded-full bg-ios-blue text-white transition hover:brightness-110 active:scale-90">
+                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================== Pie ===================== -->
+    <footer class="mx-auto max-w-6xl px-5 pb-10 sm:px-8">
+      <div class="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-center text-sm text-zinc-500 sm:flex-row sm:text-left">
+        <p>© <span data-year>2026</span> David Julián Reyes Cruz</p>
+        <p>Hecho con Vite + Tailwind CSS · Colombia 🇨🇴</p>
+        <a href="#inicio" class="transition-colors hover:text-white">Volver arriba ↑</a>
+      </div>
+    </footer>
+
+    <!-- Aviso flotante (HUD) -->
+    <div
+      data-toast
+      role="status"
+      class="pointer-events-none fixed bottom-8 left-1/2 z-50 translate-y-4 -translate-x-1/2 rounded-full bg-zinc-800/90 px-4 py-2 text-sm font-medium text-white opacity-0 shadow-lg ring-1 ring-white/10 backdrop-blur-xl transition duration-300"
+    ></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
